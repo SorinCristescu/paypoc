@@ -1,0 +1,16 @@
+{
+    "mcpServers": {
+      "shadcn": {
+        "command": "npx",
+        "args": [
+          "shadcn@latest",
+          "mcp"
+        ]
+      }
+    },
+    "react-native-debugger-mcp": {
+      "command": "npx",
+      "args": ["-y", "@twodoorsdev/react-native-debugger-mcp"]
+    }
+  }
+  
