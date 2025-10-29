@@ -15,13 +15,16 @@ if linkage != nil
 end
 
 target 'paypoc' do
-  config = use_native_modules!
+  # Directly specify React Native path
+  react_native_path = '../node_modules/react-native'
 
   use_react_native!(
-    :path => config[:reactNativePath],
+    :path => react_native_path,
     # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
+
+  # Since we don't have third-party native modules, we can skip use_native_modules! for now
 
   target 'paypocTests' do
     inherit! :complete
@@ -32,7 +35,7 @@ target 'paypoc' do
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
-      config[:reactNativePath],
+      react_native_path,
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
